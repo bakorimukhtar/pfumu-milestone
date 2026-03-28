@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PFMU Project Progress Tracker</title>
+  <meta name="description" content="Client-facing progress tracker for the PFMU Centralized Procurement and Accounting System." />
+  <meta property="og:title" content="PFMU Project Progress Tracker" />
+  <meta property="og:description" content="Track dashboard completion, modules built, and milestone progress for the PFMU Centralized Procurement and Accounting System." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand" data-testid="link-home">
+        <div class="brand-mark">
+          <img src="./logo.png" alt="PFMU logo" class="brand-logo" />
+        </div>
+        <div class="brand-copy">
+          <span class="eyebrow">PFMU Delivery Workspace</span>
+          <strong>Centralized Procurement & Accounting System</strong>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <nav class="top-nav" aria-label="Primary navigation">
+          <a href="#overview" data-testid="link-overview">Overview</a>
+          <a href="#dashboards" data-testid="link-dashboards">Dashboards</a>
+          <a href="#procurement" data-testid="link-procurement">Procurement</a>
+          <a href="#timeline" data-testid="link-timeline">Milestones</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" data-testid="button-theme-toggle">
+          <i class="fa-regular fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="section-kicker">Live build status</span>
+          <h1>Project owners can track dashboard delivery, module readiness, and overall completion in one place.</h1>
+          <p class="hero-text">This landing page presents the current implementation status of the PFMU Centralized Procurement & Accounting System with a procurement spotlight, dashboard-by-dashboard progress, and a transparent view of what has already been built.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#dashboards" data-testid="link-view-dashboards">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>View dashboard status</span>
+            </a>
+            <a class="button button-secondary" href="#procurement" data-testid="link-view-procurement">
+              <i class="fa-solid fa-folder-tree"></i>
+              <span>See procurement modules</span>
+            </a>
+          </div>
+
+          <div class="hero-badges" role="list" aria-label="project summary">
+            <div class="badge-card" role="listitem">
+              <span class="badge-label">Overall progress</span>
+              <strong id="overallProgressText" data-testid="text-overall-progress">0%</strong>
+            </div>
+            <div class="badge-card" role="listitem">
+              <span class="badge-label">Dashboards tracked</span>
+              <strong id="dashboardCount" data-testid="text-dashboard-count">7</strong>
+            </div>
+            <div class="badge-card" role="listitem">
+              <span class="badge-label">Completed pages logged</span>
+              <strong id="completedPageCount" data-testid="text-completed-page-count">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel card glass-panel" aria-label="Project summary panel">
+          <div class="panel-top">
+            <div>
+              <span class="mini-label">Status summary</span>
+              <h2>Delivery confidence tracker</h2>
+            </div>
+            <span class="status-pill in-progress" id="statusPill" data-testid="status-overall">In progress</span>
+          </div>
+
+          <div class="ring-wrap">
+            <div class="progress-ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="ring-svg">
+                <circle cx="60" cy="60" r="52" class="ring-bg"></circle>
+                <circle cx="60" cy="60" r="52" class="ring-value" id="overallRing"></circle>
+              </svg>
+              <div class="ring-center">
+                <strong id="overallRingText" data-testid="text-overall-ring">0%</strong>
+                <span>complete</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-list">
+            <div class="summary-row">
+              <span><i class="fa-solid fa-circle-check"></i> Mature modules</span>
+              <strong id="matureModuleCount" data-testid="text-mature-modules">0</strong>
+            </div>
+            <div class="summary-row">
+              <span><i class="fa-solid fa-screwdriver-wrench"></i> Active modules</span>
+              <strong id="activeModuleCount" data-testid="text-active-modules">0</strong>
+            </div>
+            <div class="summary-row">
+              <span><i class="fa-regular fa-clock"></i> Early-stage modules</span>
+              <strong id="earlyModuleCount" data-testid="text-early-modules">0</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Executive overview</span>
+            <h2>Progress visibility built for stakeholders</h2>
+          </div>
+          <p class="section-copy">Each dashboard shows its current percentage, module status, completed pages, and pending scope so project owners can review delivery at a glance from desktop or mobile.</p>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+          <article class="stat-card card">
+            <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <span class="stat-label">Total dashboards</span>
+            <strong class="stat-value" id="statDashboards" data-testid="text-stat-dashboards">7</strong>
+            <p>Admin, Head PFMU, Procurement, Project Accountant, Project Coordinator, Donor, and Governor.</p>
+          </article>
+          <article class="stat-card card">
+            <div class="stat-icon success"><i class="fa-solid fa-file-circle-check"></i></div>
+            <span class="stat-label">Tracked completed pages</span>
+            <strong class="stat-value" id="statPages" data-testid="text-stat-pages">0</strong>
+            <p>Confirmed pages already available across the main implemented modules.</p>
+          </article>
+          <article class="stat-card card">
+            <div class="stat-icon warning"><i class="fa-solid fa-list-check"></i></div>
+            <span class="stat-label">Current milestone focus</span>
+            <strong class="stat-value" data-testid="text-stat-focus">Procurement</strong>
+            <p>Procurement is positioned as the current stakeholder review area with strong module visibility.</p>
+          </article>
+          <article class="stat-card card">
+            <div class="stat-icon accent"><i class="fa-solid fa-shield-halved"></i></div>
+            <span class="stat-label">Experience goal</span>
+            <strong class="stat-value" data-testid="text-stat-goal">Transparent delivery</strong>
+            <p>Clients can monitor progress, page coverage, and readiness without entering internal dashboards.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dashboards-section" id="dashboards">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Dashboard matrix</span>
+            <h2>Delivery status by dashboard</h2>
+          </div>
+          <p class="section-copy">Progress percentages below are designed to reflect your current build state while still presenting a realistic, client-facing completion picture.</p>
+        </div>
+
+        <div class="dashboard-grid" id="dashboardGrid" data-testid="grid-dashboard-status"></div>
+      </div>
+    </section>
+
+    <section class="section procurement-section" id="procurement">
+      <div class="container procurement-layout">
+        <div class="procurement-summary card feature-card">
+          <div class="feature-head">
+            <span class="section-kicker">Procurement spotlight</span>
+            <h2>Procurement dashboard is positioned as a strong mid-stage module</h2>
+          </div>
+          <p>The procurement workspace already covers planning, pipeline tracking, contract awards, contract management, and project listing flows. This makes it one of the most visible implementation areas for stakeholder review.</p>
+
+          <div class="feature-progress">
+            <div class="feature-progress-top">
+              <span>Procurement completion</span>
+              <strong id="procurementCompletionText" data-testid="text-procurement-completion">60%</strong>
+            </div>
+            <div class="progress-bar large" aria-label="Procurement completion progress">
+              <span id="procurementProgressBar"></span>
+            </div>
+          </div>
+
+          <div class="feature-points">
+            <div class="point-row">
+              <i class="fa-solid fa-diagram-project"></i>
+              <div>
+                <strong>Planning and initiation</strong>
+                <span>Plan creation, procurement start, project listing, and preparation entry points.</span>
+              </div>
+            </div>
+            <div class="point-row">
+              <i class="fa-solid fa-network-wired"></i>
+              <div>
+                <strong>Pipeline workflow</strong>
+                <span>Pipeline views, compliance, logs, document handling, status updates, and board tracking.</span>
+              </div>
+            </div>
+            <div class="point-row">
+              <i class="fa-solid fa-file-signature"></i>
+              <div>
+                <strong>Contract lifecycle</strong>
+                <span>Contracts list, details, awards, award action pages, and management screens.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="procurement-pages card">
+          <div class="feature-head compact">
+            <span class="section-kicker">Built pages</span>
+            <h3>Procurement pages currently available</h3>
+          </div>
+          <div class="page-list" id="procurementPageList" data-testid="list-procurement-pages"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="timeline">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Milestone view</span>
+            <h2>Suggested delivery phases for client reporting</h2>
+          </div>
+          <p class="section-copy">This section turns the current build into a simple narrative that helps project owners understand what has been delivered, what is advancing, and what is still opening up.</p>
+        </div>
+
+        <div class="timeline" id="timelineList" data-testid="list-milestones"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div>
+        <strong>PFMU Centralized Procurement & Accounting System</strong>
+        <p>Client progress tracking interface for dashboard delivery and milestone visibility.</p>
+      </div>
+      <a href="#top" class="footer-link" data-testid="link-back-top">
+        <i class="fa-solid fa-arrow-up"></i>
+        <span>Back to top</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
